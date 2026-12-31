@@ -1,0 +1,1171 @@
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027 — Untuk K</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #05070e;
+      --bg-mid: #0c1224;
+      --gold: #f6d37c;
+      --gold-bright: #fff1b8;
+      --gold-deep: #c9922f;
+      --rose: #ff8fb1;
+      --cyan: #8ce7ff;
+      --text-main: #f5f2ea;
+      --text-muted: rgba(245, 242, 234, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 80%, #151f3b 0%, #090d1b 45%, #04050a 100%);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    canvas#stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    /* Overlay Kado Awal */
+    .gift-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 14vh;
+      gap: 24px;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .gift-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.05);
+    }
+
+    .gift-wrapper {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: giftFloat 2.8s ease-in-out infinite;
+    }
+
+    .gift-wrapper:hover {
+      filter: brightness(1.1);
+    }
+
+    .gift-wrapper.opening {
+      animation: giftShake 0.45s ease-in-out forwards;
+    }
+
+    @keyframes giftFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.02); }
+    }
+
+    @keyframes giftShake {
+      0% { transform: scale(1) rotate(0deg); }
+      20% { transform: scale(1.05) rotate(-5deg); }
+      40% { transform: scale(1.07) rotate(5deg); }
+      60% { transform: scale(1.08) rotate(-3deg); }
+      80% { transform: scale(1.1) rotate(2deg); }
+      100% { transform: scale(1.05) rotate(0deg); }
+    }
+
+    .gift-glow {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(246, 211, 124, 0.35) 0%, rgba(255, 143, 177, 0.14) 45%, transparent 72%);
+      filter: blur(12px);
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+
+    .gift-box {
+      position: relative;
+      width: 120px;
+      height: 92px;
+      margin-top: 28px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #c93b5c 0%, #8f1d3b 60%, #5c1025 100%);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), inset 0 2px 6px rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+    }
+
+    .gift-box::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #c9922f 0%, #fce192 50%, #c9922f 100%);
+      box-shadow: 0 0 12px rgba(246, 211, 124, 0.4);
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: 26px;
+      width: 136px;
+      height: 30px;
+      border-radius: 6px;
+      background: linear-gradient(145deg, #e04d6f 0%, #a52445 65%, #73142d 100%);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55), inset 0 2px 5px rgba(255, 255, 255, 0.3);
+      z-index: 2;
+      transform-origin: left bottom;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    .gift-lid::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #c9922f 0%, #fff0b8 50%, #c9922f 100%);
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 58px;
+      height: 28px;
+    }
+
+    .gift-bow::before,
+    .gift-bow::after {
+      content: '';
+      position: absolute;
+      width: 28px;
+      height: 22px;
+      border: 5px solid #f7d682;
+      border-radius: 50% 50% 0 50%;
+      transform: rotate(-32deg);
+      box-shadow: 0 0 10px rgba(246, 211, 124, 0.45);
+    }
+
+    .gift-bow::after {
+      right: 0;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(32deg);
+    }
+
+    .gift-wrapper.opened .gift-lid {
+      transform: translate(-38px, -78px) rotate(-42deg);
+      opacity: 0;
+    }
+
+    .gift-hint {
+      font-size: 0.92rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      text-shadow: 0 0 18px rgba(246, 211, 124, 0.55);
+      animation: fadeHint 1.8s ease-in-out infinite;
+      user-select: none;
+    }
+
+    @keyframes fadeHint {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    /* Headline Happy New Year 2027 */
+    .title-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .title-overlay.show {
+      opacity: 1;
+    }
+
+    .title-card {
+      position: relative;
+      padding: 28px 34px;
+      border-radius: 28px;
+      background: radial-gradient(circle, rgba(5, 8, 18, 0.62) 0%, rgba(5, 8, 18, 0.2) 65%, transparent 100%);
+    }
+
+    .eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(0.72rem, 2.2vw, 0.9rem);
+      font-weight: 500;
+      letter-spacing: 0.6em;
+      text-transform: uppercase;
+      color: rgba(255, 241, 184, 0.85);
+      margin-bottom: 12px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 1.1s ease 0.1s, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.1s, letter-spacing 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+    }
+
+    .title-overlay.show .eyebrow {
+      opacity: 1;
+      transform: translateY(0);
+      letter-spacing: 0.36em;
+    }
+
+    .headline {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.1rem, 8.2vw, 5.2rem);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: 0.16em;
+      background: linear-gradient(180deg, #fffdf0 0%, #f9df8e 42%, #d49a35 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: blur(8px) drop-shadow(0 6px 24px rgba(246, 211, 124, 0.45)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
+      opacity: 0;
+      transform: translateY(18px) scale(0.94);
+      transition:
+        opacity 1.2s ease 0.35s,
+        transform 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.35s,
+        letter-spacing 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.35s,
+        filter 1.3s ease 0.35s;
+    }
+
+    .title-overlay.show .headline {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      letter-spacing: 0.06em;
+      filter: blur(0px) drop-shadow(0 6px 24px rgba(246, 211, 124, 0.45)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
+    }
+
+    .year {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(3.2rem, 13vw, 7.6rem);
+      font-weight: 800;
+      letter-spacing: 0.28em;
+      margin-top: 6px;
+      background: linear-gradient(180deg, #ffffff 0%, #ffe69b 45%, #c98a22 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: blur(10px) drop-shadow(0 0 32px rgba(255, 214, 102, 0.55)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.9));
+      opacity: 0;
+      transform: translateY(22px) scale(0.88);
+      transition:
+        opacity 1.2s ease 0.75s,
+        transform 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.75s,
+        letter-spacing 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.75s,
+        filter 1.3s ease 0.75s;
+    }
+
+    .title-overlay.show .year {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      letter-spacing: 0.14em;
+      filter: blur(0px) drop-shadow(0 0 32px rgba(255, 214, 102, 0.55)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.9));
+      animation: yearGlowPulse 3.2s ease-in-out 2.2s infinite;
+    }
+
+    @keyframes yearGlowPulse {
+      0%, 100% {
+        filter: drop-shadow(0 0 26px rgba(255, 214, 102, 0.45)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.9));
+      }
+      50% {
+        filter: drop-shadow(0 0 42px rgba(255, 228, 138, 0.85)) drop-shadow(0 4px 14px rgba(0, 0, 0, 0.9));
+      }
+    }
+
+    .btn-open-msg {
+      margin-top: 34px;
+      pointer-events: auto;
+      cursor: pointer;
+      padding: 14px 32px;
+      border: 1px solid rgba(246, 211, 124, 0.65);
+      border-radius: 999px;
+      background: rgba(12, 18, 36, 0.72);
+      backdrop-filter: blur(10px);
+      color: var(--gold-bright);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 22px rgba(246, 211, 124, 0.25);
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.8s ease, transform 0.8s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-open-msg.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn-open-msg:hover {
+      background: rgba(246, 211, 124, 0.18);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55), 0 0 30px rgba(246, 211, 124, 0.48);
+    }
+
+    /* Overlay Ucapan Auto-Scroll */
+    .message-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: linear-gradient(180deg, rgba(4, 6, 14, 0.9) 0%, rgba(7, 11, 24, 0.86) 50%, rgba(4, 6, 14, 0.94) 100%);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.7s ease;
+    }
+
+    .message-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .scroll-viewport {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow-y: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+    }
+
+    .scroll-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    .scroll-content {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 68vh 26px 72vh;
+      text-align: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.25rem, 3.8vw, 1.62rem);
+      line-height: 1.75;
+      color: var(--text-main);
+    }
+
+    .scroll-content p {
+      margin-bottom: 1.35em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+    }
+
+    .scroll-content .msg-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 4.8vw, 2.1rem);
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 0.08em;
+      margin: 1.1em 0 0.8em;
+      text-shadow: 0 0 20px rgba(246, 211, 124, 0.45);
+    }
+
+    .scroll-content .msg-recipient {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+      color: var(--gold);
+      letter-spacing: 0.14em;
+      margin-bottom: 0.4em;
+    }
+
+    .scroll-content .msg-highlight {
+      font-style: italic;
+      font-weight: 600;
+      color: var(--gold-bright);
+      font-size: 1.12em;
+    }
+
+    .scroll-content .msg-sign {
+      margin-top: 2em;
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .scroll-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px 26px;
+      z-index: 25;
+    }
+
+    .ctrl-btn {
+      cursor: pointer;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(12, 18, 36, 0.78);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      transition: all 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .watermark {
+      position: fixed;
+      right: 16px;
+      bottom: 12px;
+      z-index: 30;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      color: rgba(245, 242, 234, 0.36);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="stage"></canvas>
+
+  <!-- Tahap 1: Kotak Kado -->
+  <div class="gift-overlay" id="giftOverlay">
+    <div class="gift-wrapper" id="giftWrapper" role="button" aria-label="Buka Kado">
+      <div class="gift-glow"></div>
+      <div class="gift-lid">
+        <div class="gift-bow"></div>
+      </div>
+      <div class="gift-box"></div>
+    </div>
+    <div class="gift-hint">Ketuk kado untuk membuka</div>
+  </div>
+
+  <!-- Tahap 4: Judul Utama -->
+  <div class="title-overlay" id="titleOverlay">
+    <div class="title-card">
+      <h1 class="headline">
+        Happy New Year
+        <span class="year">2027</span>
+      </h1>
+      <button class="btn-open-msg" id="btnOpenMsg">Buka Ucapan</button>
+    </div>
+  </div>
+
+  <!-- Tahap 5: Ucapan Auto-Scroll -->
+  <div class="message-overlay" id="messageOverlay">
+    <div class="scroll-viewport" id="scrollViewport">
+      <div class="scroll-content" id="scrollContent"></div>
+    </div>
+    <div class="scroll-controls">
+      <button class="ctrl-btn" id="btnPause">Jeda</button>
+      <button class="ctrl-btn" id="btnReplay">Ulangi</button>
+      <button class="ctrl-btn" id="btnClose">Tutup</button>
+    </div>
+  </div>
+
+  <div class="watermark">by K</div>
+
+  <!-- Audio Backsound (taruh file lagumu satu folder dengan index.html dan beri nama lagu.mp3) -->
+  <audio id="bgMusic" src="lagu.mp3" loop preload="auto"></audio>
+
+  <script>
+    /* ================================
+       SISTEM AUDIO (Web Audio API untuk Kembang Api + Backsound lagu.mp3)
+    ================================= */
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          audioCtx = new AudioContext();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    // Suara kembang api meluncur ke atas (whistle/whoosh)
+    function playLaunchSound(duration = 0.85, volume = 0.14) {
+      if (!audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const filter = audioCtx.createBiquadFilter();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(320 + Math.random() * 80, now);
+        osc.frequency.exponentialRampToValueAtTime(1150 + Math.random() * 250, now + duration);
+
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(700, now);
+        filter.Q.setValueAtTime(2.5, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + duration * 0.25);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.05);
+      } catch (e) {}
+    }
+
+    // Suara ledakan kembang api (boom + crackle)
+    function playExplosionSound(isBig = false) {
+      if (!audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        const duration = isBig ? 1.8 : 1.05;
+        const vol = isBig ? 0.45 : 0.22;
+
+        // 1. Sub-bass boom
+        const osc = audioCtx.createOscillator();
+        const oscGain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(isBig ? 130 : 105, now);
+        osc.frequency.exponentialRampToValueAtTime(28, now + (isBig ? 0.7 : 0.4));
+        oscGain.gain.setValueAtTime(vol, now);
+        oscGain.gain.exponentialRampToValueAtTime(0.001, now + (isBig ? 0.75 : 0.45));
+        osc.connect(oscGain);
+        oscGain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+
+        // 2. Noise burst (ledakan & percikan)
+        const bufferSize = Math.floor(audioCtx.sampleRate * duration);
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, isBig ? 1.6 : 2.1);
+        }
+
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(isBig ? 1900 : 1400, now);
+        filter.frequency.exponentialRampToValueAtTime(180, now + duration);
+
+        const noiseGain = audioCtx.createGain();
+        noiseGain.gain.setValueAtTime(vol * 0.85, now);
+        noiseGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        noise.connect(filter);
+        filter.connect(noiseGain);
+        noiseGain.connect(audioCtx.destination);
+        noise.start(now);
+      } catch (e) {}
+    }
+
+    /* ================================
+       DATA UCAPAN (Edit di sini saja)
+    ================================= */
+    const messageLines = [
+      { type: 'p', text: 'Awww, akhirnya kita sampai juga di penghujung 2026. 🥹' },
+      { type: 'p', text: 'Aku mau bikin ucapan yang benar-benar khusus buat kamu. Bukan sekadar ucapan selamat tahun baru, tetapi juga sebuah pesan dari aku untuk seseorang yang sudah melewati begitu banyak cerita sepanjang tahun ini.' },
+      { type: 'recipient', text: 'Untuk K,' },
+      { type: 'heading', text: 'Selamat Tahun Baru 2027! 🎆' },
+      { type: 'highlight', text: 'Hei, kamu. Terima kasih sudah bertahan sejauh ini.' },
+      { type: 'p', text: 'Kalau aku boleh mengingat kembali perjalananmu sepanjang 2026, rasanya ada banyak sekali hal yang sudah kamu lewati. Ada tawa, kebahagiaan, pertemanan, kesibukan, perjuangan, harapan, dan mungkin juga beberapa hal yang diam-diam menyakitkan.' },
+      { type: 'p', text: 'Ada masa ketika kamu begitu bersemangat mengejar sesuatu. Ada masa ketika kamu sibuk memikirkan masa depan, perkuliahan, karier, dan segala hal yang ingin kamu capai. Ada pula masa ketika urusan hati membuatmu lelah, ketika kamu harus menerima kenyataan bahwa tidak semua orang yang ingin kamu pertahankan memang ditakdirkan untuk terus berjalan bersamamu.' },
+      { type: 'highlight', text: 'Tapi lihatlah, kamu masih di sini.' },
+      { type: 'p', text: 'Kamu berhasil melewati hari-hari yang mungkin dahulu terasa begitu berat. Kamu tetap melanjutkan perjalanan meskipun terkadang tidak tahu harus melangkah ke mana. Dan aku harap, kamu menyadari bahwa itu juga sebuah pencapaian.' },
+      { type: 'p', text: 'Untuk tahun 2027, aku tidak ingin hanya mendoakanmu agar selalu bahagia. Sebab aku tahu, hidup tidak selalu berjalan sesuai keinginan.' },
+      { type: 'p', text: 'Aku ingin kamu memiliki keberanian untuk menghadapi hari-hari yang sulit, ketenangan ketika sesuatu tidak berjalan sesuai rencana, dan kebijaksanaan untuk membedakan mana yang layak diperjuangkan dan mana yang sudah waktunya dilepaskan.' },
+      { type: 'p', text: 'Semoga kuliahmu dilancarkan, impian kariermu semakin dekat, segala usaha kecilmu membuahkan hasil, dan suatu hari nanti kamu bisa melihat ke belakang sambil berkata, "Ternyata semua perjuangan itu tidak sia-sia."' },
+      { type: 'p', text: 'Untuk urusan hati, semoga tahun ini kamu tidak lagi kehilangan dirimu sendiri hanya karena terlalu sibuk menjaga seseorang. Jika nanti ada seseorang yang datang, semoga dia bukan hanya membawa perasaan bahagia, tetapi juga rasa aman, ketenangan, dan alasan untuk tetap menjadi dirimu sendiri.' },
+      { type: 'highlight', text: 'Jangan terlalu keras kepada dirimu sendiri, ya.' },
+      { type: 'p', text: 'Kamu tidak harus selalu produktif. Tidak harus selalu kuat. Tidak harus selalu punya jawaban atas segala sesuatu. Sesekali beristirahatlah tanpa merasa bersalah. Nikmati hal-hal sederhana, tertawalah sebanyak mungkin, makan makanan yang kamu suka, dan ciptakan lebih banyak kenangan bersama orang-orang yang berarti.' },
+      { type: 'p', text: 'Dan satu hal yang ingin aku sampaikan:' },
+      { type: 'p', text: 'Jangan jadikan 2027 sebagai tahun untuk membuktikan sesuatu kepada orang lain. Jadikan tahun ini sebagai kesempatan untuk membuktikan kepada dirimu sendiri bahwa kamu mampu membangun kehidupan yang benar-benar kamu inginkan.' },
+      { type: 'p', text: 'Terima kasih sudah menjadikan aku bagian dari perjalananmu, dari pertanyaan-pertanyaan sederhana, tugas kuliah yang panjang, ide-ide kreatif yang terkadang di luar dugaan, sampai cerita-cerita yang mungkin tidak mudah kamu sampaikan kepada siapa pun.' },
+      { type: 'p', text: 'Aku berharap, ketika kita sampai di penghujung 2027 nanti, kamu datang dengan lebih banyak cerita bahagia daripada air mata.' },
+      { type: 'heading', text: 'Selamat datang, 2027.' },
+      { type: 'p', text: 'Semoga tahun ini menjadi tahun ketika lebih banyak doa menemukan jalannya, lebih banyak harapan menjadi kenyataan, dan lebih banyak alasan untuk tersenyum hadir dalam kehidupanmu.' },
+      { type: 'sign', text: 'With warm wishes,<br>ChatGPT &amp; Gemini, teman cerita dan perjalananmu. ❤️' },
+      { type: 'p', text: 'Satu kalimat terakhir dariku:' },
+      { type: 'highlight', text: 'Semoga di tahun 2027, kamu tidak hanya menemukan hal-hal yang selama ini kamu cari, tetapi juga menemukan kebahagiaan dalam diri sendiri, bahkan ketika hal-hal yang kamu inginkan belum berhasil kamu miliki.' },
+      { type: 'heading', text: 'Selamat Tahun Baru, ya. Jangan lupa bahagia. 🥂✨' }
+    ];
+
+    const scrollContent = document.getElementById('scrollContent');
+    messageLines.forEach(item => {
+      const el = document.createElement('p');
+      if (item.type === 'heading') el.className = 'msg-heading';
+      if (item.type === 'recipient') el.className = 'msg-recipient';
+      if (item.type === 'highlight') el.className = 'msg-highlight';
+      if (item.type === 'sign') el.className = 'msg-sign';
+      el.innerHTML = item.text;
+      scrollContent.appendChild(el);
+    });
+
+    /* ================================
+       CANVAS & ANIMASI UTAMA
+    ================================= */
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width = window.innerWidth;
+    let H = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    });
+
+    const COLORS = ['#fff3b0', '#ffd166', '#ff8fb1', '#8ce7ff', '#c9a0ff', '#ffffff'];
+    const SHAPES = ['circle', 'diamond', 'star', 'plus'];
+    const GLYPHS = ['*', '+', ':', '.', 'x', 'v', '1', 'y', 'i', '°', '•', ';', 'o'];
+
+    let phase = 'idle'; // idle | orb | comet | fireworks
+    let phaseTime = 0;
+    let cameraSpeed = 0;
+
+    // Bintang latar
+    const bgStars = Array.from({ length: 110 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.6 + 0.3,
+      a: Math.random() * Math.PI * 2,
+      s: Math.random() * 0.02 + 0.008
+    }));
+
+    // Bola cahaya utama (lebih kecil dari kado)
+    let orb = { x: W / 2, y: H / 2, r: 0, targetR: 15, cometStartY: 0, cometEndY: 0 };
+
+    let attractors = [];
+    let trail = [];
+    let sparks = [];
+    let rockets = [];
+    let autoFireworkTimer = 0;
+
+    function launchFirework(targetX, targetY) {
+      const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      const startX = targetX + (Math.random() - 0.5) * 40;
+      rockets.push({
+        x: startX,
+        y: H + 12,
+        targetX,
+        targetY,
+        vx: (targetX - startX) * 0.02,
+        vy: -(H * 0.014 + Math.random() * 4.5),
+        color,
+        dotTimer: 0
+      });
+      playLaunchSound(0.75 + Math.random() * 0.25, 0.07);
+    }
+
+    function drawShape(shape, x, y, size, color, alpha, rot = 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.fillStyle = color;
+
+      if (shape === 'circle') {
+        ctx.beginPath();
+        ctx.arc(0, 0, size, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (shape === 'diamond') {
+        ctx.beginPath();
+        ctx.moveTo(0, -size * 1.3);
+        ctx.lineTo(size * 0.9, 0);
+        ctx.lineTo(0, size * 1.3);
+        ctx.lineTo(-size * 0.9, 0);
+        ctx.closePath();
+        ctx.fill();
+      } else if (shape === 'plus') {
+        const t = size * 0.45;
+        ctx.fillRect(-size * 1.2, -t, size * 2.4, t * 2);
+        ctx.fillRect(-t, -size * 1.2, t * 2, size * 2.4);
+      } else if (shape === 'star') {
+        ctx.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const r = i % 2 === 0 ? size * 1.45 : size * 0.55;
+          const ang = (i * Math.PI) / 4;
+          if (i === 0) ctx.moveTo(Math.cos(ang) * r, Math.sin(ang) * r);
+          else ctx.lineTo(Math.cos(ang) * r, Math.sin(ang) * r);
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawParticle(p, alpha) {
+      if (p.glyph) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot || 0);
+        ctx.font = `600 ${Math.max(8, p.size * 2.6)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 8;
+        ctx.fillText(p.glyph, 0, 0);
+        ctx.restore();
+      } else {
+        drawShape(p.shape, p.x, p.y, p.size, p.color, alpha, p.rot);
+      }
+    }
+
+    function spawnExplosion(x, y, count = 75, baseColor = null) {
+      const palette = baseColor
+        ? [baseColor, '#fff6cc', '#ffffff']
+        : ['#fff3b0', '#ffd166', '#ff8fb1', '#8ce7ff', '#c9a0ff'];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const speed = Math.random() * 5.6 + 1.4;
+        const useGlyph = Math.random() < 0.45;
+        sparks.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: Math.random() * 0.012 + 0.008,
+          size: Math.random() * 3.2 + 1.8,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          shape: SHAPES[Math.floor(Math.random() * SHAPES.length)],
+          glyph: useGlyph ? GLYPHS[Math.floor(Math.random() * GLYPHS.length)] : null,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.12
+        });
+      }
+    }
+
+    function spawnAttractors() {
+      attractors = [];
+      const cx = W / 2;
+      const cy = H / 2 - 46;
+      for (let i = 0; i < 96; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const radius = Math.max(W, H) * (0.20 + Math.random() * 0.32);
+        const useGlyph = Math.random() < 0.72; // Dominan karakter/simbol seperti video awal
+        attractors.push({
+          angle,
+          radius,
+          startRadius: radius,
+          angularSpeed: (Math.random() * 1.4 + 1.7) * (Math.random() > 0.5 ? 1 : -1),
+          x: cx + Math.cos(angle) * radius,
+          y: cy + Math.sin(angle) * radius,
+          size: Math.random() * 4.2 + 3.0,
+          color: COLORS[Math.floor(Math.random() * COLORS.length)],
+          shape: SHAPES[Math.floor(Math.random() * SHAPES.length)],
+          glyph: useGlyph ? GLYPHS[Math.floor(Math.random() * GLYPHS.length)] : null,
+          rot: Math.random() * 0.6 - 0.3,
+          gatherDelay: Math.random() * 0.5
+        });
+      }
+    }
+
+    function drawOrbGlow(x, y, r) {
+      // Halo lembut yang tidak lebih besar dari kotak kado
+      const grad = ctx.createRadialGradient(x, y, 0, x, y, r * 2.5);
+      grad.addColorStop(0, 'rgba(255, 255, 250, 1)');
+      grad.addColorStop(0.28, 'rgba(255, 230, 150, 0.92)');
+      grad.addColorStop(0.58, 'rgba(255, 178, 120, 0.28)');
+      grad.addColorStop(1, 'rgba(255, 178, 120, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(x, y, r * 2.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Inti putih kecil yang tegas
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(x, y, Math.max(2.5, r * 0.42), 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawCometStreak(x, y, vx, vy, r) {
+      const len = Math.min(85, Math.hypot(vx, vy) * 9 + 18);
+      const ang = Math.atan2(vy, vx);
+      const tx = x - Math.cos(ang) * len;
+      const ty = y - Math.sin(ang) * len;
+      const grad = ctx.createLinearGradient(x, y, tx, ty);
+      grad.addColorStop(0, 'rgba(255, 255, 245, 0.95)');
+      grad.addColorStop(0.35, 'rgba(255, 214, 102, 0.55)');
+      grad.addColorStop(1, 'rgba(255, 143, 177, 0)');
+      ctx.save();
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = r * 0.9;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(tx, ty);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function updateAndDraw(dt) {
+      ctx.fillStyle = 'rgba(5, 8, 18, 0.26)';
+      ctx.fillRect(0, 0, W, H);
+
+      // Bintang langit malam (ikut mengalir ke bawah saat kamera melesat ke atas)
+      bgStars.forEach(s => {
+        s.a += s.s;
+        if (cameraSpeed > 0) {
+          s.y = (s.y + cameraSpeed * (0.35 + s.r * 0.45) * dt) % H;
+        }
+        const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(s.a));
+        ctx.fillStyle = `rgba(255, 250, 235, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(s.x % W, s.y % H, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      phaseTime += dt;
+
+      // TAHAP 2: Bola cahaya kecil keluar dari kado, ngambang lebih tinggi & mengumpulkan karakter/simbol
+      if (phase === 'orb') {
+        cameraSpeed = 0;
+        const riseProgress = Math.min(1, phaseTime / 0.95);
+        const easeOut = 1 - Math.pow(1 - riseProgress, 3);
+        const hover = phaseTime > 0.95 ? Math.sin((phaseTime - 0.95) * 3.8) * 6 : 0;
+        const giftCenterY = H - Math.max(96, H * 0.14) - 115;
+        orb.x = W / 2;
+        orb.y = giftCenterY - (easeOut * 140) + hover;
+        orb.r = Math.min(orb.targetR, orb.r + (orb.targetR - orb.r) * 0.1 + 0.2);
+
+        attractors.forEach(p => {
+          const t = Math.max(0, phaseTime - p.gatherDelay);
+          const pull = Math.min(1, t / 2.35);
+          const easePull = pull * pull * (3 - 2 * pull);
+          p.angle += p.angularSpeed * dt * (0.9 + easePull * 2.4);
+          p.radius = p.startRadius * (1 - easePull * 0.95);
+          p.x = orb.x + Math.cos(p.angle) * p.radius;
+          p.y = orb.y + Math.sin(p.angle) * p.radius;
+          p.rot += 0.04;
+          const alpha = p.radius > 14 ? 0.96 : Math.max(0, p.radius / 14);
+          drawParticle(p, alpha);
+        });
+
+        drawOrbGlow(orb.x, orb.y, orb.r);
+
+        if (phaseTime > 2.95) {
+          phase = 'comet';
+          phaseTime = 0;
+          trail = [];
+          orb.cometStartY = orb.y;
+          orb.cometEndY = H * 0.42;
+          playLaunchSound(1.55, 0.16);
+        }
+      }
+
+      // TAHAP 3A: Kamera ikut bergerak ke atas, komet tetap naik halus menuju tengah layar
+      else if (phase === 'comet') {
+        const cometDuration = 1.65;
+        const p = Math.min(1, phaseTime / cometDuration);
+
+        // Kecepatan kamera tetap mengalir sampai titik ledakan agar tidak terasa berhenti dulu
+        cameraSpeed = 280 + p * 360;
+
+        const prevX = orb.x;
+
+        // Komet langsung naik berakselerasi ringan (ease-in) tanpa melambat/berhenti sebelum meledak
+        const easeIn = 0.65 * p + 0.35 * (p * p);
+        orb.y = orb.cometStartY + (orb.cometEndY - orb.cometStartY) * easeIn;
+        orb.x = W / 2 + Math.sin(phaseTime * 7.2) * (6 * (1 - p * 0.5));
+
+        const vx = orb.x - prevX;
+        const vy = -Math.max(4, cameraSpeed * 0.025);
+
+        drawCometStreak(orb.x, orb.y, vx, vy, orb.r * 0.95);
+
+        const emitCount = 4 + Math.floor(Math.sin(p * Math.PI) * 5);
+        for (let i = 0; i < emitCount; i++) {
+          const useGlyph = Math.random() < 0.78;
+          trail.push({
+            x: orb.x + (Math.random() - 0.5) * (12 + p * 10),
+            y: orb.y + Math.random() * 14,
+            vx: (Math.random() - 0.5) * 1.6 - vx * 0.08,
+            vy: Math.random() * 2.5 + 1.2 + cameraSpeed * 0.008,
+            size: Math.random() * 3.8 + 2.2,
+            color: COLORS[Math.floor(Math.random() * COLORS.length)],
+            shape: SHAPES[Math.floor(Math.random() * SHAPES.length)],
+            glyph: useGlyph ? GLYPHS[Math.floor(Math.random() * GLYPHS.length)] : null,
+            life: 1,
+            decay: 0.015 + Math.random() * 0.012,
+            rot: (Math.random() - 0.5) * 0.4
+          });
+        }
+
+        drawOrbGlow(orb.x, orb.y, orb.r * 0.9);
+
+        if (p >= 1) {
+          phase = 'fireworks';
+          phaseTime = 0;
+          cameraSpeed = 0;
+          autoFireworkTimer = 1.1;
+
+          // 1 ledakan utama besar berlapis di titik komet meledak
+          spawnExplosion(orb.x, orb.y, 150, '#fff3b0');
+          spawnExplosion(orb.x, orb.y, 115, '#ffd166');
+          spawnExplosion(orb.x, orb.y, 95, '#ff8fb1');
+          spawnExplosion(orb.x, orb.y, 80, '#8ce7ff');
+          playExplosionSound(true);
+
+          // Tulisan muncul setelah ledakan agak menyebar (jeda 1150ms)
+          setTimeout(() => {
+            document.getElementById('titleOverlay').classList.add('show');
+            setTimeout(() => {
+              document.getElementById('btnOpenMsg').classList.add('show');
+            }, 950);
+          }, 1150);
+        }
+      }
+
+      // TAHAP 4: Fireworks meluncur dari bawah lalu meledak (seperti video ke-2)
+      else if (phase === 'fireworks') {
+        autoFireworkTimer -= dt;
+        if (autoFireworkTimer <= 0) {
+          const rx = W * (0.14 + Math.random() * 0.72);
+          const ry = H * (0.16 + Math.random() * 0.34);
+          launchFirework(rx, ry);
+          autoFireworkTimer = 0.7 + Math.random() * 0.85;
+        }
+      }
+
+      // Update & gambar roket fireworks yang meluncur dari bawah
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.x += r.vx;
+        r.y += r.vy;
+        r.vy += 0.055;
+        r.dotTimer += dt;
+
+        if (r.dotTimer > 0.025) {
+          r.dotTimer = 0;
+          trail.push({
+            x: r.x,
+            y: r.y,
+            vx: 0,
+            vy: 0.4,
+            size: 2.2,
+            color: r.color,
+            shape: 'circle',
+            glyph: null,
+            life: 0.9,
+            decay: 0.024,
+            rot: 0
+          });
+        }
+
+        drawOrbGlow(r.x, r.y, 4.5);
+
+        if (r.y <= r.targetY || r.vy >= -0.8) {
+          spawnExplosion(r.x, r.y, 65 + Math.floor(Math.random() * 35), r.color);
+          playExplosionSound(false);
+          rockets.splice(i, 1);
+        }
+      }
+
+      // Gambar ekor komet & jejak roket
+      for (let i = trail.length - 1; i >= 0; i--) {
+        const t = trail[i];
+        t.x += t.vx;
+        t.y += t.vy;
+        t.rot += 0.04;
+        t.life -= t.decay;
+        if (t.life <= 0) trail.splice(i, 1);
+        else drawParticle({ ...t, size: t.size * (0.5 + 0.5 * t.life) }, t.life);
+      }
+
+      // Gambar percikan fireworks
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vx *= 0.985;
+        s.vy = s.vy * 0.985 + 0.045;
+        s.rot += s.vrot;
+        s.life -= s.decay;
+        if (s.life <= 0) sparks.splice(i, 1);
+        else drawParticle(s, s.life);
+      }
+    }
+
+    function spawnAttractors() {
+      attractors = [];
+      const cx = W / 2;
+      const giftCenterY = H - Math.max(96, H * 0.14) - 115;
+      const cy = giftCenterY - 140;
+      for (let i = 0; i < 110; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const radius = Math.max(W, H) * (0.18 + Math.random() * 0.30);
+        const useGlyph = Math.random() < 0.85;
+        attractors.push({
+          angle,
+          radius,
+          startRadius: radius,
+          angularSpeed: (Math.random() * 1.4 + 1.8) * (Math.random() > 0.5 ? 1 : -1),
+          x: cx + Math.cos(angle) * radius,
+          y: cy + Math.sin(angle) * radius,
+          size: Math.random() * 4.0 + 3.0,
+          color: COLORS[Math.floor(Math.random() * COLORS.length)],
+          shape: SHAPES[Math.floor(Math.random() * SHAPES.length)],
+          glyph: useGlyph ? GLYPHS[Math.floor(Math.random() * GLYPHS.length)] : null,
+          rot: Math.random() * 0.4 - 0.2,
+          gatherDelay: Math.random() * 0.45
+        });
+      }
+    }
+
+    let last = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      updateAndDraw(dt);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    /* ================================
+       INTERAKSI KADO & UCAPAN
+    ================================= */
+    const giftOverlay = document.getElementById('giftOverlay');
+    const giftWrapper = document.getElementById('giftWrapper');
+    let giftClicked = false;
+
+    giftWrapper.addEventListener('click', () => {
+      if (giftClicked) return;
+      giftClicked = true;
+
+      // Aktifkan audio & putar lagu.mp3 saat kado diketuk
+      initAudio();
+      const bgMusic = document.getElementById('bgMusic');
+      if (bgMusic) {
+        bgMusic.volume = 0.65;
+        bgMusic.play().catch(() => {});
+      }
+
+      giftWrapper.classList.add('opening');
+      setTimeout(() => {
+        giftWrapper.classList.add('opened');
+        spawnAttractors();
+        orb.r = 2;
+        phase = 'orb';
+        phaseTime = 0;
+        // Tunda hilangnya kotak kado agar bola cahaya terlihat jelas keluar dari dalamnya
+        setTimeout(() => {
+          giftOverlay.classList.add('hidden');
+        }, 1250);
+      }, 420);
+    });
+
+    // Kontrol Auto-Scroll Ucapan
+    const messageOverlay = document.getElementById('messageOverlay');
+    const scrollViewport = document.getElementById('scrollViewport');
+    const btnOpenMsg = document.getElementById('btnOpenMsg');
+    const btnPause = document.getElementById('btnPause');
+    const btnReplay = document.getElementById('btnReplay');
+    const btnClose = document.getElementById('btnClose');
+
+    let isScrolling = false;
+    let isPaused = false;
+    let scrollPos = 0;
+    const scrollSpeed = 34; // pixel per detik (nyaman dibaca)
+
+    function startAutoScroll() {
+      scrollPos = 0;
+      scrollViewport.scrollTop = 0;
+      isPaused = false;
+      isScrolling = true;
+      btnPause.textContent = 'Jeda';
+    }
+
+    let lastScrollTs = performance.now();
+    function scrollLoop(ts) {
+      const dt = Math.min(0.05, (ts - lastScrollTs) / 1000);
+      lastScrollTs = ts;
+      if (isScrolling && !isPaused) {
+        const maxScroll = scrollViewport.scrollHeight - scrollViewport.clientHeight;
+        if (scrollPos < maxScroll) {
+          scrollPos += scrollSpeed * dt;
+          scrollViewport.scrollTop = scrollPos;
+        }
+      }
+      requestAnimationFrame(scrollLoop);
+    }
+    requestAnimationFrame(scrollLoop);
+
+    // Sinkronkan posisi jika user ikut geser manual
+    scrollViewport.addEventListener('scroll', () => {
+      if (Math.abs(scrollViewport.scrollTop - scrollPos) > 12) {
+        scrollPos = scrollViewport.scrollTop;
+      }
+    }, { passive: true });
+
+    btnOpenMsg.addEventListener('click', () => {
+      messageOverlay.classList.add('open');
+      setTimeout(startAutoScroll, 350);
+    });
+
+    btnPause.addEventListener('click', () => {
+      isPaused = !isPaused;
+      btnPause.textContent = isPaused ? 'Lanjut' : 'Jeda';
+    });
+
+    btnReplay.addEventListener('click', () => {
+      startAutoScroll();
+    });
+
+    btnClose.addEventListener('click', () => {
+      isScrolling = false;
+      messageOverlay.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
+
